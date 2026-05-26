@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nervous-burnell-c3e9b83d57-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: nervous-burnell-c3e9b83d57
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

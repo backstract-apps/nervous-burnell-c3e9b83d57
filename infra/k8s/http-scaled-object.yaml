@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: nervous-burnell-c3e9b83d57-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-3bf9d4-coll-18165f8d3c6f4433bb7523d522bd5b0d/ # e.g. /infallible-naveen-... nervous-burnell-c3e9b83d57/
+  scaleTargetRef:
+    name: nervous-burnell-c3e9b83d57-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: nervous-burnell-c3e9b83d57-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
